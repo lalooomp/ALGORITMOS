@@ -1,1 +1,7 @@
-
+for T in range (3, 6) :
+    print(f"---Tabla del {T}---")
+    
+    for i in range (1, 11):
+        R = T * i 
+        print(f"{T} x {i} = {R}")
+        print() 
