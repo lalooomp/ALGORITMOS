@@ -1,1 +1,17 @@
-
+def busqueda_binaria(datos, buscado):
+    izquierda = 0
+    derecha = len(datos) - 1
+    while izquierda <= derecha:
+        medio = (izquierda + derecha) // 2
+        if buscado == datos[medio]:
+            print(f"el dato {buscado} se encontró en la posicion {medio}")
+            return medio
+        elif datos[medio] < buscado:
+            izquierda = medio + 1
+        else:
+            derecha = medio - 1         
+    print("No existe en la lista")
+    return -1
+tope = 10
+info = [x*3 for x in range(1,tope+1)]
+busqueda_binaria(info, tope*8)
