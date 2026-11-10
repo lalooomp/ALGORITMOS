@@ -1,1 +1,32 @@
+def descifrar_cesar(texto_cifrado):
+    alfabeto = "abcdefghijklmnñopqrstuvwxyz"
+    n = len(alfabeto)
+    
+    print("=== DESCIFRADO POR FUERZA BRUTA (CIFRADO CÉSAR) ===\n")
+    
+    for desplazamiento in range(n):
+        texto_descifrado = []
+        for char in texto_cifrado:
+            # Mantener mayúsculas y minúsculas
+            es_mayuscula = char.isupper()
+            char_lower = char.lower()
+            
+            if char_lower in alfabeto:
+                idx = alfabeto.index(char_lower)
+                nuevo_idx = (idx - desplazamiento) % n
+                nuevo_char = alfabeto[nuevo_idx]
+                if es_mayuscula:
+                    nuevo_char = nuevo_char.upper()
+                texto_descifrado.append(nuevo_char)
+            else:
+                texto_descifrado.append(char)
+                
+        resultado = "".join(texto_descifrado)
+        print(f"Desplazamiento {desplazamiento}: {resultado}\n")
+        
 
+mensaje = """Si Cupdmzaplil Uikpwuis Icbuwuti lm Tmfpkw oi lmamtxmvilw cu xixms xzwbiñwupkw mu si opabwzi g mu si nwztikpwu lm ucmabzw xipa. Sia bizmia acabiubpdia lm mabi puabpbckpwu xcjspki, icbuwuti g sipki awu si lwkmukpi, si pudmabpñikpwu g si lpncapwu lm si kcsbczi.
+Mu ms tculw ikilmtpkw ma zmkwuwkpli kwtw cui cupdmzaplil lm mfksmsukpi. Si CUIT zmaxwulm is xzmamubm g tpzi ms ncbczw kwtw ms xzwgmkbw kcsbczis tia ptxwzbiubm lm Tmfpkw.
+Si CUIT ma cu maxikpw lm spjmzbilma. Mu mssi am xzikbpki kwbplpiuitmubm ms zmaxmbw, si bwsmziukpi g ms lpiswñw.
+Si xsczisplil lm plmia g lm xmuaitpmubw ma ixzmkpili kwtw apñuw lm ac zpycmhi g ucuki kwtw nikbwz lm lmjpsplil."""
+descifrar_cesar(mensaje)
